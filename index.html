@@ -21,7 +21,6 @@
       color: #1f2937;
       overflow: hidden;
     }
-    /* Grayscale filter applied only to the background basemap tiles */
     .grayscale-tiles {
       filter: grayscale(100%) contrast(105%) brightness(102%);
     }
@@ -145,19 +144,58 @@
       overflow-y: auto;
       padding: 0 0 12px;
     }
+    /* Collapsible accordion group header */
     .group-heading {
-      padding: 8px 14px 5px;
-      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #4b5563;
+      color: #374151;
       background: #f3f4f6;
       border-top: 1px solid #e5e7eb;
       border-bottom: 1px solid #e5e7eb;
       position: sticky;
       top: 0;
       z-index: 2;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s;
+    }
+    .group-heading:hover {
+      background: #e5e7eb;
+    }
+    .group-heading-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .group-heading-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+      font-size: 11px;
+    }
+    .chevron {
+      display: inline-block;
+      transition: transform 0.18s ease;
+      font-size: 10px;
+    }
+    .group-heading.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+    .group-items.collapsed {
+      display: none;
     }
     .trail-item {
       padding: 9px 14px;
@@ -294,26 +332,22 @@
     L.control.attribution({ prefix: false }).addTo(map);
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
-    // Grayscale Terrain default background
     const grayTopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 17,
       className: 'grayscale-tiles',
       attribution: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap'
     }).addTo(map);
 
-    // Minimalist Light Gray CartoDB Positron option
     const lightGray = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       maxZoom: 18,
       attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
     });
 
-    // Satellite option
     const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 17,
       attribution: 'Tiles &copy; Esri'
     });
 
-    // Your 12 georeferenced GHT v4 topographic map sheets (full color)
     const ghtTopoTiles = L.tileLayer('ght_v4_tiles/{z}/{x}/{y}.png', {
       minZoom: 8,
       maxZoom: 14,
@@ -333,6 +367,7 @@
 
     const categoryGroups = {};
     const trailRecords = [];
+    const collapsedGroups = {}; // Tracks which category lists are collapsed
     let selectedRecord = null;
     let activeTab = 'ght';
 
@@ -380,6 +415,11 @@
 
       if (record.tab !== activeTab) {
         switchTab(record.tab, false);
+      }
+
+      // Automatically expand the category accordion if it was collapsed
+      if (collapsedGroups[record.category]) {
+        collapsedGroups[record.category] = false;
       }
 
       const catEntry = categoryGroups[record.category];
@@ -567,34 +607,62 @@
       const listEl = document.getElementById('trail-list');
       listEl.innerHTML = '';
       const q = query.trim().toLowerCase();
-      let currentCat = null;
 
+      // Group matching records by category
+      const grouped = {};
       trailRecords.forEach(record => {
         if (record.tab !== activeTab) return;
         const catEntry = categoryGroups[record.category];
         if (catEntry && !catEntry.visible) return;
+        if (q && !record.name.toLowerCase().includes(q) && !record.subtitle.toLowerCase().includes(q)) return;
 
-        if (q && !record.name.toLowerCase().includes(q) && !record.subtitle.toLowerCase().includes(q)) {
-          return;
-        }
+        if (!grouped[record.category]) grouped[record.category] = [];
+        grouped[record.category].push(record);
+      });
 
-        if (record.category !== currentCat) {
-          currentCat = record.category;
-          const heading = document.createElement('div');
-          heading.className = 'group-heading';
-          heading.textContent = currentCat;
-          listEl.appendChild(heading);
-        }
+      Object.keys(grouped).forEach(cat => {
+        const records = grouped[cat];
+        const cfg = getCategoryStyle(cat);
+        // Auto-expand when searching; otherwise honor user's collapsed state
+        const isCollapsed = q ? false : !!collapsedGroups[cat];
 
-        const item = document.createElement('div');
-        item.className = 'trail-item' + (selectedRecord === record ? ' active' : '');
-        item.innerHTML = `
-          <div class="trail-title">${record.name}</div>
-          ${record.subtitle ? `<div class="trail-slug">${record.subtitle}</div>` : ''}
+        const heading = document.createElement('div');
+        heading.className = 'group-heading' + (isCollapsed ? ' collapsed' : '');
+        heading.title = 'Click to expand or collapse ' + cat;
+        heading.innerHTML = `
+          <span class="group-heading-left">
+            <span class="group-dot" style="background:${cfg.color}"></span>
+            <span>${cat}</span>
+          </span>
+          <span class="group-heading-right">
+            <span>${records.length}</span>
+            <span class="chevron">&#9660;</span>
+          </span>
         `;
-        item.addEventListener('click', () => selectTrail(record, true));
-        record.domEl = item;
-        listEl.appendChild(item);
+
+        const itemsWrap = document.createElement('div');
+        itemsWrap.className = 'group-items' + (isCollapsed ? ' collapsed' : '');
+
+        heading.addEventListener('click', () => {
+          collapsedGroups[cat] = !collapsedGroups[cat];
+          heading.classList.toggle('collapsed', collapsedGroups[cat]);
+          itemsWrap.classList.toggle('collapsed', collapsedGroups[cat]);
+        });
+
+        records.forEach(record => {
+          const item = document.createElement('div');
+          item.className = 'trail-item' + (selectedRecord === record ? ' active' : '');
+          item.innerHTML = `
+            <div class="trail-title">${record.name}</div>
+            ${record.subtitle ? `<div class="trail-slug">${record.subtitle}</div>` : ''}
+          `;
+          item.addEventListener('click', () => selectTrail(record, true));
+          record.domEl = item;
+          itemsWrap.appendChild(item);
+        });
+
+        listEl.appendChild(heading);
+        listEl.appendChild(itemsWrap);
       });
     }
 
