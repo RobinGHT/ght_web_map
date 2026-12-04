@@ -21,6 +21,10 @@
       color: #1f2937;
       overflow: hidden;
     }
+    /* Grayscale filter applied only to the background basemap tiles */
+    .grayscale-tiles {
+      filter: grayscale(100%) contrast(105%) brightness(102%);
+    }
     #app {
       display: flex;
       width: 100%;
@@ -191,6 +195,7 @@
     #map {
       width: 100%;
       height: 100%;
+      background: #e5e7eb;
     }
     #toggle-sidebar-btn {
       position: absolute;
@@ -275,36 +280,40 @@
   </div>
 
   <script>
-    // Styling configuration across both datasets
     const CATEGORY_CONFIG = {
-      // Tab 1: GHT Network
-      'GHT Alpine':         { tab: 'ght',    color: '#e53935', weight: 3.5, order: 1, defaultVisible: true },  // Bright Red
-      'GHT Hike':           { tab: 'ght',    color: '#2e7d32', weight: 3.5, order: 2, defaultVisible: true },  // Bright Green
-      'GHT Run':            { tab: 'ght',    color: '#ef6c00', weight: 3.5, order: 3, defaultVisible: true },  // Bright Orange
-      'GHT Bike':           { tab: 'ght',    color: '#0d47a1', weight: 3.5, order: 4, defaultVisible: true },  // Dark Blue
-      // Tab 2: FarOut Routes
-      'FarOut Main Trail':  { tab: 'farout', color: '#d81b60', weight: 4.0, order: 5, defaultVisible: false }, // Magenta
-      'FarOut Side Routes': { tab: 'farout', color: '#00897b', weight: 3.0, order: 6, defaultVisible: false }  // Turquoise
+      'GHT Alpine':         { tab: 'ght',    color: '#e53935', weight: 3.5, order: 1, defaultVisible: true },
+      'GHT Hike':           { tab: 'ght',    color: '#2e7d32', weight: 3.5, order: 2, defaultVisible: true },
+      'GHT Run':            { tab: 'ght',    color: '#ef6c00', weight: 3.5, order: 3, defaultVisible: true },
+      'GHT Bike':           { tab: 'ght',    color: '#0d47a1', weight: 3.5, order: 4, defaultVisible: true },
+      'FarOut Main Trail':  { tab: 'farout', color: '#d81b60', weight: 4.0, order: 5, defaultVisible: false },
+      'FarOut Side Routes': { tab: 'farout', color: '#00897b', weight: 3.0, order: 6, defaultVisible: false }
     };
     const DEFAULT_STYLE = { tab: 'ght', color: '#6b7280', weight: 3, order: 99, defaultVisible: true };
 
-    // Initialize map centered on Nepal GHT corridor
     const map = L.map('map', { attributionControl: false }).setView([28.45, 84.35], 8);
     L.control.attribution({ prefix: false }).addTo(map);
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
-    // Background basemaps
-    const openTopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    // Grayscale Terrain default background
+    const grayTopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 17,
+      className: 'grayscale-tiles',
       attribution: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap'
     }).addTo(map);
 
+    // Minimalist Light Gray CartoDB Positron option
+    const lightGray = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    });
+
+    // Satellite option
     const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 17,
       attribution: 'Tiles &copy; Esri'
     });
 
-    // Your 12 georeferenced GHT v4 topographic map sheets
+    // Your 12 georeferenced GHT v4 topographic map sheets (full color)
     const ghtTopoTiles = L.tileLayer('ght_v4_tiles/{z}/{x}/{y}.png', {
       minZoom: 8,
       maxZoom: 14,
@@ -313,12 +322,15 @@
     }).addTo(map);
 
     L.control.layers(
-      { 'OpenTopoMap Background': openTopo, 'Satellite Background': esriSat },
+      {
+        'Grayscale Terrain': grayTopo,
+        'Light Gray Minimal': lightGray,
+        'Satellite Imagery': esriSat
+      },
       { 'GHT Topographic Sheets (1:50k)': ghtTopoTiles },
       { position: 'topright' }
     ).addTo(map);
 
-    // State
     const categoryGroups = {};
     const trailRecords = [];
     let selectedRecord = null;
@@ -366,12 +378,10 @@
       resetSelection();
       selectedRecord = record;
 
-      // Switch sidebar tab if user clicked a trail from the other tab directly on the map
       if (record.tab !== activeTab) {
         switchTab(record.tab, false);
       }
 
-      // Ensure its category layer is visible on the map
       const catEntry = categoryGroups[record.category];
       if (catEntry && !catEntry.visible) {
         catEntry.visible = true;
@@ -379,7 +389,6 @@
         buildCategoryToggles();
       }
 
-      // Highlight line in bright gold
       record.layer.setStyle({
         color: '#ffab00',
         weight: 6.5,
@@ -450,7 +459,6 @@
       trailRecords.push(record);
     }
 
-    // Load all 3 GeoJSON files in parallel
     Promise.all([
       fetch('trails/ght_selectable_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading GHT trails'); return r.json(); }),
       fetch('trails/farout_main_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading FarOut main trails'); return r.json(); }),
@@ -459,7 +467,6 @@
     .then(([ghtData, faroutMainData, faroutSideData]) => {
       document.getElementById('loading-banner').style.display = 'none';
 
-      // 1. Process GHT Selectable Trails (101)
       const ghtFeatures = (ghtData.features || []).slice().sort((a, b) => {
         const ordA = getCategoryStyle(a.properties.trail_category).order;
         const ordB = getCategoryStyle(b.properties.trail_category).order;
@@ -475,7 +482,6 @@
         addFeatureRecord(f, cat, name, slug, extra);
       });
 
-      // 2. Process FarOut Main Trail Sections (6)
       const mainFeatures = (faroutMainData.features || []).slice().sort((a, b) =>
         (a.properties.Name || '').localeCompare(b.properties.Name || '')
       );
@@ -485,7 +491,6 @@
         addFeatureRecord(f, 'FarOut Main Trail', cleanName, p.description || 'FarOut Main Trail Section', '');
       });
 
-      // 3. Process FarOut Side & Access Routes (26)
       const sideFeatures = (faroutSideData.features || []).slice().sort((a, b) =>
         (a.properties.Name || '').localeCompare(b.properties.Name || '')
       );
@@ -605,7 +610,6 @@
         ? 'Search GHT trail sections...'
         : 'Search FarOut routes...';
 
-      // When user explicitly clicks the FarOut tab, turn on FarOut layers if both were off
       if (autoEnableFarOut && newTab === 'farout') {
         const faroutCats = Object.keys(categoryGroups).filter(c => categoryGroups[c].tab === 'farout');
         const anyOn = faroutCats.some(c => categoryGroups[c].visible);
