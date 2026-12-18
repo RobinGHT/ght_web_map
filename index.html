@@ -31,8 +31,8 @@
       position: relative;
     }
     #sidebar {
-      width: 340px;
-      max-width: 88vw;
+      width: 360px;
+      max-width: 90vw;
       height: 100%;
       background: #ffffff;
       border-right: 1px solid #d1d5db;
@@ -69,15 +69,16 @@
     }
     .tab-btn {
       flex: 1;
-      padding: 9px 8px;
+      padding: 9px 4px;
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
       color: #9ca3af;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       transition: color 0.15s, border-color 0.15s, background 0.15s;
+      white-space: nowrap;
     }
     .tab-btn:hover {
       color: #ffffff;
@@ -87,6 +88,9 @@
       color: #ffffff;
       border-bottom-color: #f59e0b;
       background: rgba(255, 255, 255, 0.06);
+    }
+    .tab-btn[data-tab="hazards"].active {
+      border-bottom-color: #ef4444;
     }
     #controls {
       padding: 11px 14px;
@@ -139,10 +143,13 @@
       border-color: #2563eb;
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
     }
-    #trail-list {
+    #trail-list, #hazard-panel {
       flex: 1;
       overflow-y: auto;
-      padding: 0 0 12px;
+      padding: 0 0 16px;
+    }
+    #hazard-panel {
+      display: none;
     }
     /* Collapsible accordion group header */
     .group-heading {
@@ -225,6 +232,198 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    /* Hazard Map panel styles */
+    .hazard-card {
+      margin: 10px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .hazard-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      cursor: pointer;
+    }
+    .hazard-card-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hazard-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: #dc2626;
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .hazard-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .hazard-subtitle {
+      font-size: 11.5px;
+      color: #4b5563;
+    }
+    .hazard-card-body {
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #374151;
+    }
+    .hazard-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hazard-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hazard-subtabs {
+      display: flex;
+      gap: 4px;
+      margin: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 6px;
+    }
+    .hazard-subtab-btn {
+      flex: 1;
+      padding: 5px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      background: #f9fafb;
+      color: #374151;
+      cursor: pointer;
+    }
+    .hazard-subtab-btn.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .hazard-subview {
+      display: none;
+    }
+    .hazard-subview.active {
+      display: block;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+    }
+    .stat-box strong {
+      color: #0f172a;
+    }
+    .cp-item {
+      padding: 6px 8px;
+      border-left: 3px solid #f59e0b;
+      background: #fffbeb;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .cp-item:hover {
+      background: #fef3c7;
+    }
+    .cp-item-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .cp-item-meta {
+      font-size: 11px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .note-block {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .note-block h4 {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      color: #111827;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .note-block p, .note-block li {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      color: #374151;
+    }
+    .note-block ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+    }
+    .hazard-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .hazard-link-btn {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 4px 8px;
+      text-decoration: none;
+    }
+    .hazard-link-btn:hover {
+      background: #dbeafe;
+    }
+    .zoom-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #dc2626;
+      background: #ffffff;
+      color: #dc2626;
+      cursor: pointer;
+    }
+    .zoom-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .hazard-future-note {
+      margin: 12px;
+      padding: 10px 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      background: #f8fafc;
+      text-align: center;
+    }
     #map-wrap {
       flex: 1;
       position: relative;
@@ -283,7 +482,7 @@
       color: #374151;
       margin: 4px 0 0;
       line-height: 1.4;
-      max-height: 150px;
+      max-height: 160px;
       overflow-y: auto;
     }
     .popup-meta a {
@@ -297,21 +496,27 @@
     <aside id="sidebar">
       <div id="sidebar-header">
         <h1>Great Himalaya Trail</h1>
-        <p>Toggle layers or select a route below</p>
+        <p>Toggle layers, routes, or hazard screening corridors</p>
       </div>
       <div id="tab-bar">
         <button class="tab-btn active" data-tab="ght">GHT Network (101)</button>
-        <button class="tab-btn" data-tab="farout">FarOut Routes (32)</button>
+        <button class="tab-btn" data-tab="farout">FarOut (32)</button>
+        <button class="tab-btn" data-tab="hazards">Hazard Maps</button>
       </div>
+
+      <!-- GHT / FarOut Controls -->
       <div id="controls">
         <div class="cat-toggles" id="category-toggles"></div>
         <input type="text" id="search-input" placeholder="Search GHT trail sections..." />
       </div>
       <div id="trail-list"></div>
+
+      <!-- Hazard Maps Panel (GLOF & Future Hazards) -->
+      <div id="hazard-panel"></div>
     </aside>
 
     <div id="map-wrap">
-      <button id="toggle-sidebar-btn" title="Toggle Trail List">&#9776; Trails</button>
+      <button id="toggle-sidebar-btn" title="Toggle Sidebar">&#9776; Menu</button>
       <div id="loading-banner">Loading trail networks...</div>
       <div id="map"></div>
     </div>
@@ -327,6 +532,99 @@
       'FarOut Side Routes': { tab: 'farout', color: '#00897b', weight: 3.0, order: 6, defaultVisible: false }
     };
     const DEFAULT_STYLE = { tab: 'ght', color: '#6b7280', weight: 3, order: 99, defaultVisible: true };
+
+    /* -------------------------------------------------------------------
+       HAZARD CORRIDORS REGISTRY
+       To add a new GLOF or other hazard map later, add a new object here!
+    ------------------------------------------------------------------- */
+    const HAZARD_BASE_URL = 'https://raw.githubusercontent.com/RobinGHT/sustaingenix-glof-public/main/corridors/';
+    const HAZARD_CORRIDORS = [
+      {
+        id: 'thulagi-marsyangdi',
+        badge: 'GLOF Screening',
+        title: 'Thulagi–Marsyangdi Corridor',
+        subtitle: 'Annapurna Circuit · ~41.7M m³ breach · 109 km',
+        center: [28.35, 84.38],
+        bounds: [[28.01, 84.28], [28.54, 84.52]],
+        summaryHtml: `
+          <strong>Whole-valley flood path (109 km):</strong><br/>
+          2,924–6,038 baseline residents (WorldPop 2020)<br/>
+          <em>Peak trekking season est. (3×): 8,772–18,115</em><br/>
+          <span style="color:#64748b;">Note: Checkpoint labels show local spot-counts at key hubs only. Most residents live in settlements between these points.</span>
+        `,
+        layers: [
+          {
+            key: 'high',
+            label: 'High Flood Band',
+            color: '#dc2626',
+            fillOpacity: 0.45,
+            weight: 1.5,
+            defaultVisible: false,
+            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_HAND_High.geojson'
+          },
+          {
+            key: 'medium',
+            label: 'Medium Flood Band',
+            color: '#f97316',
+            fillOpacity: 0.40,
+            weight: 1.5,
+            defaultVisible: false,
+            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_HAND_Medium.geojson'
+          },
+          {
+            key: 'low',
+            label: 'Low Flood Band',
+            color: '#eab308',
+            fillOpacity: 0.35,
+            weight: 1.5,
+            defaultVisible: false,
+            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_HAND_Low.geojson'
+          },
+          {
+            key: 'checkpoints',
+            label: '7-Point Checkpoints',
+            color: '#111827',
+            isPoint: true,
+            defaultVisible: false,
+            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_Checkpoints.geojson'
+          }
+        ],
+        checkpoints: [
+          { name: 'Thulagi Tsho (Dona Tal)', lat: 28.487, lon: 84.486, arrival: '0 min (Source)', detail: '~41.7M m³ glacial lake; ~7,875 m³/s initial surge.' },
+          { name: 'Dona Khola Gorge', lat: 28.515, lon: 84.415, arrival: '25–35 min', detail: 'Steep canyon (debris bulking). Local people: 0–1.' },
+          { name: 'Dharapani Confluence', lat: 28.508, lon: 84.361, arrival: '50–70 min', detail: 'Landslide dam blocks Marsyangdi (45–90 m high). Local people: 90–130.' },
+          { name: 'Tal Basin', lat: 28.468, lon: 84.374, arrival: '62–88 min', detail: 'Narrow valley; water rises quickly near lodges. Local people: 39–56.' },
+          { name: 'Khudi (Main Bus Stop)', lat: 28.283, lon: 84.353, arrival: '89–125 min', detail: 'Key road transit & evacuation hub. Local people: 253–499.' },
+          { name: 'Lower Marsyangdi (Besisahar reach)', lat: 28.227, lon: 84.376, arrival: '109–153 min', detail: 'Flood wave spreads out & slows down. Local people: 255–485.' },
+          { name: 'Palungtar Airport', lat: 28.037, lon: 84.464, arrival: '136–191 min', detail: 'End of mapped zone; lowland airlift hub. Local people: 121–361.' }
+        ],
+        notesHtml: `
+          <div class="note-block">
+            <h4>The 3-Hour Cascade</h4>
+            <p>A breach of Thulagi Tsho (3,988 m) discharges ~41.7M m³ down Dona Khola, reaching Dharapani in 50–70 min where debris can form a 45–90 m landslide dam. The secondary surge reaches Palungtar Airport in 2.3–3.2 hours (136–191 min).</p>
+          </div>
+          <div class="note-block">
+            <h4>Pincer Isolation (Palungtar & Humde)</h4>
+            <ul>
+              <li><strong>Downstream (Palungtar):</strong> Lowland airlift hub lies inside the flood path (136–191 min).</li>
+              <li><strong>Upstream (Humde):</strong> Above Dharapani, but access to the mid-valley follows the damaged flood corridor.</li>
+            </ul>
+          </div>
+          <div class="note-block">
+            <h4>Comms, Power & Data Gap</h4>
+            <p>OpenCelliD (Nepal MCC 429; 2,735 records) shows <strong>0 cell centroids within 2 km</strong> of the High flood corridor. Primary vulnerability is <strong>valley-floor fiber backhaul, poles & power substations</strong> running along the river road.</p>
+          </div>
+          <div class="note-block">
+            <h4>Duty-of-Care & Tier-1 Disclaimer</h4>
+            <p>Central alerts arrive too late for 50–88 min lead times. Tour operators should pre-map uphill muster points and carry satellite comms (inReach / Iridium). These layers are <strong>Tier-1 regional screening products</strong>, not engineering designs or real-time warnings.</p>
+          </div>
+        `,
+        links: [
+          { label: 'Full Briefing (GitHub)', url: 'https://github.com/RobinGHT/sustaingenix-glof-public/blob/main/corridors/thulagi-marsyangdi/BRIEFING.md' },
+          { label: 'Data & CSV Repo', url: 'https://github.com/RobinGHT/sustaingenix-glof-public' }
+        ]
+      }
+    ];
 
     const map = L.map('map', { attributionControl: false }).setView([28.45, 84.35], 8);
     L.control.attribution({ prefix: false }).addTo(map);
@@ -367,7 +665,8 @@
 
     const categoryGroups = {};
     const trailRecords = [];
-    const collapsedGroups = {}; // Tracks which category lists are collapsed
+    const collapsedGroups = {};
+    const hazardLayerCache = {}; // Stores loaded Leaflet layers per corridor/layer key
     let selectedRecord = null;
     let activeTab = 'ght';
 
@@ -417,7 +716,6 @@
         switchTab(record.tab, false);
       }
 
-      // Automatically expand the category accordion if it was collapsed
       if (collapsedGroups[record.category]) {
         collapsedGroups[record.category] = false;
       }
@@ -499,6 +797,7 @@
       trailRecords.push(record);
     }
 
+    // Load GHT & FarOut trails
     Promise.all([
       fetch('trails/ght_selectable_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading GHT trails'); return r.json(); }),
       fetch('trails/farout_main_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading FarOut main trails'); return r.json(); }),
@@ -608,7 +907,6 @@
       listEl.innerHTML = '';
       const q = query.trim().toLowerCase();
 
-      // Group matching records by category
       const grouped = {};
       trailRecords.forEach(record => {
         if (record.tab !== activeTab) return;
@@ -623,7 +921,6 @@
       Object.keys(grouped).forEach(cat => {
         const records = grouped[cat];
         const cfg = getCategoryStyle(cat);
-        // Auto-expand when searching; otherwise honor user's collapsed state
         const isCollapsed = q ? false : !!collapsedGroups[cat];
 
         const heading = document.createElement('div');
@@ -666,11 +963,218 @@
       });
     }
 
+    /* -------------------------------------------------------------------
+       HAZARD MAPS TAB RENDERER
+    ------------------------------------------------------------------- */
+    function toggleHazardLayer(corridorId, layerCfg, show) {
+      const cacheKey = `${corridorId}__${layerCfg.key}`;
+      if (hazardLayerCache[cacheKey]) {
+        if (show) map.addLayer(hazardLayerCache[cacheKey]);
+        else map.removeLayer(hazardLayerCache[cacheKey]);
+        return;
+      }
+      if (!show) return;
+
+      fetch(layerCfg.url)
+        .then(r => { if (!r.ok) throw new Error('Could not load ' + layerCfg.label); return r.json(); })
+        .then(data => {
+          const geo = L.geoJSON(data, {
+            style: layerCfg.isPoint ? undefined : {
+              color: layerCfg.color,
+              weight: layerCfg.weight || 1.5,
+              fillColor: layerCfg.color,
+              fillOpacity: layerCfg.fillOpacity || 0.4
+            },
+            pointToLayer: layerCfg.isPoint ? (feature, latlng) => {
+              return L.circleMarker(latlng, {
+                radius: 6,
+                fillColor: '#fbbf24',
+                color: '#111827',
+                weight: 1.5,
+                opacity: 1,
+                fillOpacity: 0.95
+              });
+            } : undefined,
+            onEachFeature: (feature, lyr) => {
+              const p = feature.properties || {};
+              if (layerCfg.isPoint) {
+                const title = p.name || 'Checkpoint';
+                const arrival = p.arrival || '';
+                const note = p.note || '';
+                const pop = p.local_pop || '';
+                lyr.bindPopup(`
+                  <div style="min-width:190px; max-width:260px;">
+                    <span class="popup-badge" style="background:#d97706">GLOF Checkpoint</span>
+                    <div class="popup-title">${title}</div>
+                    <p class="popup-meta">
+                      ${arrival ? `<strong>Arrival:</strong> ${arrival}<br/>` : ''}
+                      ${pop ? `<strong>Local people:</strong> ${pop}<br/>` : ''}
+                      ${note ? `${note}` : ''}
+                    </p>
+                  </div>
+                `);
+              } else {
+                lyr.bindPopup(`
+                  <div style="min-width:170px;">
+                    <span class="popup-badge" style="background:${layerCfg.color}">${layerCfg.label}</span>
+                    <div class="popup-title">${corridorId}</div>
+                  </div>
+                `);
+              }
+            }
+          });
+          hazardLayerCache[cacheKey] = geo;
+          geo.addTo(map);
+        })
+        .catch(err => {
+          console.error(err);
+          alert('Failed to load hazard layer: ' + layerCfg.label + ' (' + err.message + ')');
+        });
+    }
+
+    function renderHazardPanel() {
+      const panel = document.getElementById('hazard-panel');
+      panel.innerHTML = '';
+
+      HAZARD_CORRIDORS.forEach(corridor => {
+        const card = document.createElement('div');
+        card.className = 'hazard-card';
+
+        const header = document.createElement('div');
+        header.className = 'hazard-card-header';
+        header.innerHTML = `
+          <div class="hazard-card-header-left">
+            <span class="hazard-badge">${corridor.badge}</span>
+            <span class="hazard-title">${corridor.title}</span>
+            <span class="hazard-subtitle">${corridor.subtitle}</span>
+          </div>
+          <button class="zoom-btn" title="Zoom to corridor">Zoom</button>
+        `;
+        header.querySelector('.zoom-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (corridor.bounds) map.fitBounds(corridor.bounds, { padding: [30, 30] });
+          else map.setView(corridor.center, 10);
+        });
+
+        const body = document.createElement('div');
+        body.className = 'hazard-card-body';
+
+        // Layer toggles
+        const togglesDiv = document.createElement('div');
+        corridor.layers.forEach(lCfg => {
+          const row = document.createElement('label');
+          row.className = 'hazard-toggle-row';
+          row.innerHTML = `
+            <span class="hazard-toggle-left">
+              <input type="checkbox" ${lCfg.defaultVisible ? 'checked' : ''} />
+              <span class="swatch" style="background:${lCfg.color}; ${lCfg.isPoint ? 'width:10px;height:10px;border-radius:50%;' : ''}"></span>
+              <span>${lCfg.label}</span>
+            </span>
+          `;
+          const cb = row.querySelector('input');
+          cb.addEventListener('change', () => toggleHazardLayer(corridor.id, lCfg, cb.checked));
+          togglesDiv.appendChild(row);
+        });
+        body.appendChild(togglesDiv);
+
+        // Sub-tabs: Flow & Checkpoints | Notes & Risks
+        const subtabs = document.createElement('div');
+        subtabs.className = 'hazard-subtabs';
+        subtabs.innerHTML = `
+          <button class="hazard-subtab-btn active" data-sub="flow">Flow & Checkpoints</button>
+          <button class="hazard-subtab-btn" data-sub="notes">Briefing & Notes</button>
+        `;
+        body.appendChild(subtabs);
+
+        const flowView = document.createElement('div');
+        flowView.className = 'hazard-subview active';
+        if (corridor.summaryHtml) {
+          flowView.innerHTML += `<div class="stat-box">${corridor.summaryHtml}</div>`;
+        }
+        corridor.checkpoints.forEach(cp => {
+          const item = document.createElement('div');
+          item.className = 'cp-item';
+          item.innerHTML = `
+            <div class="cp-item-title">${cp.name} · <span style="color:#b45309;">${cp.arrival}</span></div>
+            <div class="cp-item-meta">${cp.detail}</div>
+          `;
+          item.addEventListener('click', () => {
+            map.setView([cp.lat, cp.lon], 12);
+            L.popup()
+              .setLatLng([cp.lat, cp.lon])
+              .setContent(`
+                <div style="min-width:190px; max-width:260px;">
+                  <span class="popup-badge" style="background:#d97706">${cp.arrival}</span>
+                  <div class="popup-title">${cp.name}</div>
+                  <p class="popup-meta">${cp.detail}</p>
+                </div>
+              `)
+              .openOn(map);
+          });
+          flowView.appendChild(item);
+        });
+
+        const notesView = document.createElement('div');
+        notesView.className = 'hazard-subview';
+        notesView.innerHTML = corridor.notesHtml;
+        if (corridor.links && corridor.links.length) {
+          const linksDiv = document.createElement('div');
+          linksDiv.className = 'hazard-links';
+          corridor.links.forEach(lnk => {
+            const a = document.createElement('a');
+            a.className = 'hazard-link-btn';
+            a.href = lnk.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = lnk.label;
+            linksDiv.appendChild(a);
+          });
+          notesView.appendChild(linksDiv);
+        }
+
+        subtabs.querySelectorAll('.hazard-subtab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            subtabs.querySelectorAll('.hazard-subtab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            flowView.classList.toggle('active', btn.dataset.sub === 'flow');
+            notesView.classList.toggle('active', btn.dataset.sub === 'notes');
+          });
+        });
+
+        body.appendChild(flowView);
+        body.appendChild(notesView);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        panel.appendChild(card);
+      });
+
+      const futureNote = document.createElement('div');
+      futureNote.className = 'hazard-future-note';
+      futureNote.textContent = 'Additional GLOF corridors and regional hazard screening layers will be added here as they are published.';
+      panel.appendChild(futureNote);
+    }
+
     function switchTab(newTab, autoEnableFarOut) {
       activeTab = newTab;
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === newTab);
       });
+
+      const controls = document.getElementById('controls');
+      const trailList = document.getElementById('trail-list');
+      const hazardPanel = document.getElementById('hazard-panel');
+
+      if (newTab === 'hazards') {
+        controls.style.display = 'none';
+        trailList.style.display = 'none';
+        hazardPanel.style.display = 'block';
+        return;
+      }
+
+      controls.style.display = 'block';
+      trailList.style.display = 'block';
+      hazardPanel.style.display = 'none';
 
       const searchInput = document.getElementById('search-input');
       searchInput.value = '';
@@ -692,6 +1196,8 @@
       buildCategoryToggles();
       renderTrailList('');
     }
+
+    renderHazardPanel();
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
