@@ -80,10 +80,7 @@
       transition: color 0.15s, border-color 0.15s, background 0.15s;
       white-space: nowrap;
     }
-    .tab-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.04);
-    }
+    .tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.04); }
     .tab-btn.active {
       color: #ffffff;
       border-bottom-color: #f59e0b;
@@ -148,9 +145,8 @@
       overflow-y: auto;
       padding: 0 0 16px;
     }
-    #hazard-panel {
-      display: none;
-    }
+    #hazard-panel { display: none; }
+
     /* Collapsible accordion group header */
     .group-heading {
       display: flex;
@@ -172,9 +168,7 @@
       user-select: none;
       transition: background 0.12s;
     }
-    .group-heading:hover {
-      background: #e5e7eb;
-    }
+    .group-heading:hover { background: #e5e7eb; }
     .group-heading-left {
       display: flex;
       align-items: center;
@@ -198,21 +192,16 @@
       transition: transform 0.18s ease;
       font-size: 10px;
     }
-    .group-heading.collapsed .chevron {
-      transform: rotate(-90deg);
-    }
-    .group-items.collapsed {
-      display: none;
-    }
+    .group-heading.collapsed .chevron { transform: rotate(-90deg); }
+    .group-items.collapsed { display: none; }
+
     .trail-item {
       padding: 9px 14px;
       border-bottom: 1px solid #f3f4f6;
       cursor: pointer;
       transition: background 0.12s;
     }
-    .trail-item:hover {
-      background: #f3f4f6;
-    }
+    .trail-item:hover { background: #f3f4f6; }
     .trail-item.active {
       background: #fef3c7;
       border-left: 4px solid #d97706;
@@ -232,6 +221,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
     /* Hazard Map panel styles */
     .hazard-card {
       margin: 10px 12px;
@@ -249,12 +239,28 @@
       background: #fef2f2;
       border-bottom: 1px solid #fecaca;
       cursor: pointer;
+      user-select: none;
     }
     .hazard-card-header-left {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
+    .hazard-card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hazard-chevron {
+      display: inline-block;
+      font-size: 10px;
+      color: #6b7280;
+      transition: transform 0.18s ease;
+    }
+    .hazard-card.collapsed .hazard-card-body { display: none; }
+    .hazard-card.collapsed .hazard-card-header { border-bottom: none; }
+    .hazard-card.collapsed .hazard-chevron { transform: rotate(-90deg); }
+
     .hazard-badge {
       display: inline-block;
       width: fit-content;
@@ -319,12 +325,8 @@
       color: #ffffff;
       border-color: #111827;
     }
-    .hazard-subview {
-      display: none;
-    }
-    .hazard-subview.active {
-      display: block;
-    }
+    .hazard-subview { display: none; }
+    .hazard-subview.active { display: block; }
     .stat-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -333,9 +335,7 @@
       margin-bottom: 8px;
       font-size: 11.5px;
     }
-    .stat-box strong {
-      color: #0f172a;
-    }
+    .stat-box strong { color: #0f172a; }
     .cp-item {
       padding: 6px 8px;
       border-left: 3px solid #f59e0b;
@@ -345,9 +345,7 @@
       cursor: pointer;
       transition: background 0.12s;
     }
-    .cp-item:hover {
-      background: #fef3c7;
-    }
+    .cp-item:hover { background: #fef3c7; }
     .cp-item-title {
       font-size: 12px;
       font-weight: 700;
@@ -377,10 +375,7 @@
       font-size: 11.5px;
       color: #374151;
     }
-    .note-block ul {
-      margin: 4px 0 0;
-      padding-left: 16px;
-    }
+    .note-block ul { margin: 4px 0 0; padding-left: 16px; }
     .hazard-links {
       display: flex;
       gap: 6px;
@@ -397,9 +392,7 @@
       padding: 4px 8px;
       text-decoration: none;
     }
-    .hazard-link-btn:hover {
-      background: #dbeafe;
-    }
+    .hazard-link-btn:hover { background: #dbeafe; }
     .zoom-btn {
       font-size: 11px;
       font-weight: 600;
@@ -410,10 +403,7 @@
       color: #dc2626;
       cursor: pointer;
     }
-    .zoom-btn:hover {
-      background: #dc2626;
-      color: #ffffff;
-    }
+    .zoom-btn:hover { background: #dc2626; color: #ffffff; }
     .hazard-future-note {
       margin: 12px;
       padding: 10px 12px;
@@ -424,16 +414,9 @@
       background: #f8fafc;
       text-align: center;
     }
-    #map-wrap {
-      flex: 1;
-      position: relative;
-      height: 100%;
-    }
-    #map {
-      width: 100%;
-      height: 100%;
-      background: #e5e7eb;
-    }
+
+    #map-wrap { flex: 1; position: relative; height: 100%; }
+    #map { width: 100%; height: 100%; background: #e5e7eb; }
     #toggle-sidebar-btn {
       position: absolute;
       top: 12px;
@@ -448,9 +431,7 @@
       cursor: pointer;
       box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
     }
-    #toggle-sidebar-btn:hover {
-      background: #f9fafb;
-    }
+    #toggle-sidebar-btn:hover { background: #f9fafb; }
     #loading-banner {
       position: absolute;
       bottom: 24px;
@@ -472,11 +453,7 @@
       border-radius: 4px;
       margin-bottom: 5px;
     }
-    .popup-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 4px;
-    }
+    .popup-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
     .popup-meta {
       font-size: 12px;
       color: #374151;
@@ -485,10 +462,7 @@
       max-height: 160px;
       overflow-y: auto;
     }
-    .popup-meta a {
-      color: #2563eb;
-      word-break: break-all;
-    }
+    .popup-meta a { color: #2563eb; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -516,7 +490,7 @@
     </aside>
 
     <div id="map-wrap">
-      <button id="toggle-sidebar-btn" title="Toggle Sidebar">&#9776; Menu</button>
+      <button id="toggle-sidebar-btn" title="Toggle Sidebar">☰ Menu</button>
       <div id="loading-banner">Loading trail networks...</div>
       <div id="map"></div>
     </div>
@@ -524,10 +498,10 @@
 
   <script>
     const CATEGORY_CONFIG = {
-      'GHT Alpine':         { tab: 'ght',    color: '#e53935', weight: 3.5, order: 1, defaultVisible: true },
-      'GHT Hike':           { tab: 'ght',    color: '#2e7d32', weight: 3.5, order: 2, defaultVisible: true },
-      'GHT Run':            { tab: 'ght',    color: '#ef6c00', weight: 3.5, order: 3, defaultVisible: true },
-      'GHT Bike':           { tab: 'ght',    color: '#0d47a1', weight: 3.5, order: 4, defaultVisible: true },
+      'GHT Alpine':         { tab: 'ght',    color: '#e53935', weight: 3.5, order: 1, defaultVisible: true  },
+      'GHT Hike':           { tab: 'ght',    color: '#2e7d32', weight: 3.5, order: 2, defaultVisible: true  },
+      'GHT Run':            { tab: 'ght',    color: '#ef6c00', weight: 3.5, order: 3, defaultVisible: true  },
+      'GHT Bike':           { tab: 'ght',    color: '#0d47a1', weight: 3.5, order: 4, defaultVisible: true  },
       'FarOut Main Trail':  { tab: 'farout', color: '#d81b60', weight: 4.0, order: 5, defaultVisible: false },
       'FarOut Side Routes': { tab: 'farout', color: '#00897b', weight: 3.0, order: 6, defaultVisible: false }
     };
@@ -538,6 +512,7 @@
        To add a new GLOF or other hazard map later, add a new object here!
     ------------------------------------------------------------------- */
     const HAZARD_BASE_URL = 'https://raw.githubusercontent.com/RobinGHT/sustaingenix-glof-public/main/corridors/';
+
     const HAZARD_CORRIDORS = [
       {
         id: 'thulagi-marsyangdi',
@@ -754,11 +729,7 @@
     }).addTo(map);
 
     L.control.layers(
-      {
-        'Grayscale Terrain': grayTopo,
-        'Light Gray Minimal': lightGray,
-        'Satellite Imagery': esriSat
-      },
+      { 'Grayscale Terrain': grayTopo, 'Light Gray Minimal': lightGray, 'Satellite Imagery': esriSat },
       { 'GHT Topographic Sheets (1:50k)': ghtTopoTiles },
       { position: 'topright' }
     ).addTo(map);
@@ -784,12 +755,7 @@
         const cfg = getCategoryStyle(category);
         const lg = L.layerGroup();
         if (cfg.defaultVisible) lg.addTo(map);
-        categoryGroups[category] = {
-          tab: cfg.tab,
-          layerGroup: lg,
-          visible: cfg.defaultVisible,
-          count: 0
-        };
+        categoryGroups[category] = { tab: cfg.tab, layerGroup: lg, visible: cfg.defaultVisible, count: 0 };
       }
       return categoryGroups[category];
     }
@@ -797,11 +763,7 @@
     function resetSelection() {
       if (!selectedRecord) return;
       const cfg = getCategoryStyle(selectedRecord.category);
-      selectedRecord.layer.setStyle({
-        color: cfg.color,
-        weight: cfg.weight,
-        opacity: 0.9
-      });
+      selectedRecord.layer.setStyle({ color: cfg.color, weight: cfg.weight, opacity: 0.9 });
       if (selectedRecord.domEl) {
         selectedRecord.domEl.classList.remove('active');
       }
@@ -815,7 +777,6 @@
       if (record.tab !== activeTab) {
         switchTab(record.tab, false);
       }
-
       if (collapsedGroups[record.category]) {
         collapsedGroups[record.category] = false;
       }
@@ -827,11 +788,7 @@
         buildCategoryToggles();
       }
 
-      record.layer.setStyle({
-        color: '#ffab00',
-        weight: 6.5,
-        opacity: 1
-      });
+      record.layer.setStyle({ color: '#ffab00', weight: 6.5, opacity: 1 });
       if (record.layer.bringToFront) record.layer.bringToFront();
 
       renderTrailList(document.getElementById('search-input').value);
@@ -839,7 +796,6 @@
         record.domEl.classList.add('active');
         record.domEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
-
       if (zoomToTrail && record.layer.getBounds) {
         map.fitBounds(record.layer.getBounds(), { padding: [50, 50], maxZoom: 13 });
       }
@@ -852,11 +808,7 @@
       entry.count += 1;
 
       const geoLayer = L.geoJSON(feature, {
-        style: {
-          color: cfg.color,
-          weight: cfg.weight,
-          opacity: 0.9
-        }
+        style: { color: cfg.color, weight: cfg.weight, opacity: 0.9 }
       });
 
       let innerLayer = geoLayer;
@@ -872,14 +824,7 @@
       `;
       innerLayer.bindPopup(popupHtml);
 
-      const record = {
-        tab: cfg.tab,
-        name,
-        category,
-        subtitle: subtitle || '',
-        layer: innerLayer,
-        domEl: null
-      };
+      const record = { tab: cfg.tab, name, category, subtitle: subtitle || '', layer: innerLayer, domEl: null };
 
       innerLayer.on('click', () => selectTrail(record, false));
       innerLayer.on('mouseover', () => {
@@ -899,59 +844,67 @@
 
     // Load GHT & FarOut trails
     Promise.all([
-      fetch('trails/ght_selectable_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading GHT trails'); return r.json(); }),
-      fetch('trails/farout_main_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading FarOut main trails'); return r.json(); }),
-      fetch('trails/farout_side_trails.geojson').then(r => { if (!r.ok) throw new Error('Failed loading FarOut side trails'); return r.json(); })
+      fetch('trails/ght_selectable_trails.geojson').then(r => {
+        if (!r.ok) throw new Error('Failed loading GHT trails');
+        return r.json();
+      }),
+      fetch('trails/farout_main_trails.geojson').then(r => {
+        if (!r.ok) throw new Error('Failed loading FarOut main trails');
+        return r.json();
+      }),
+      fetch('trails/farout_side_trails.geojson').then(r => {
+        if (!r.ok) throw new Error('Failed loading FarOut side trails');
+        return r.json();
+      })
     ])
-    .then(([ghtData, faroutMainData, faroutSideData]) => {
-      document.getElementById('loading-banner').style.display = 'none';
+      .then(([ghtData, faroutMainData, faroutSideData]) => {
+        document.getElementById('loading-banner').style.display = 'none';
 
-      const ghtFeatures = (ghtData.features || []).slice().sort((a, b) => {
-        const ordA = getCategoryStyle(a.properties.trail_category).order;
-        const ordB = getCategoryStyle(b.properties.trail_category).order;
-        if (ordA !== ordB) return ordA - ordB;
-        return (a.properties.name || '').localeCompare(b.properties.name || '');
-      });
-      ghtFeatures.forEach(f => {
-        const p = f.properties || {};
-        const cat = p.trail_category || 'GHT Hike';
-        const name = p.name || `Trail #${p.fid || ''}`;
-        const slug = p.trail_slug || '';
-        const extra = p.route_type ? `<p class="popup-meta"><strong>Type:</strong> ${p.route_type}</p>` : '';
-        addFeatureRecord(f, cat, name, slug, extra);
-      });
+        const ghtFeatures = (ghtData.features || []).slice().sort((a, b) => {
+          const ordA = getCategoryStyle(a.properties.trail_category).order;
+          const ordB = getCategoryStyle(b.properties.trail_category).order;
+          if (ordA !== ordB) return ordA - ordB;
+          return (a.properties.name || '').localeCompare(b.properties.name || '');
+        });
+        ghtFeatures.forEach(f => {
+          const p = f.properties || {};
+          const cat = p.trail_category || 'GHT Hike';
+          const name = p.name || `Trail #${p.fid || ''}`;
+          const slug = p.trail_slug || '';
+          const extra = p.route_type ? `<p class="popup-meta"><strong>Type:</strong> ${p.route_type}</p>` : '';
+          addFeatureRecord(f, cat, name, slug, extra);
+        });
 
-      const mainFeatures = (faroutMainData.features || []).slice().sort((a, b) =>
-        (a.properties.Name || '').localeCompare(b.properties.Name || '')
-      );
-      mainFeatures.forEach(f => {
-        const p = f.properties || {};
-        const cleanName = (p.Name || 'FarOut Main Section').replace(/^\d+_/, '');
-        addFeatureRecord(f, 'FarOut Main Trail', cleanName, p.description || 'FarOut Main Trail Section', '');
-      });
+        const mainFeatures = (faroutMainData.features || []).slice().sort((a, b) =>
+          (a.properties.Name || '').localeCompare(b.properties.Name || '')
+        );
+        mainFeatures.forEach(f => {
+          const p = f.properties || {};
+          const cleanName = (p.Name || 'FarOut Main Section').replace(/^\d+_/, '');
+          addFeatureRecord(f, 'FarOut Main Trail', cleanName, p.description || 'FarOut Main Trail Section', '');
+        });
 
-      const sideFeatures = (faroutSideData.features || []).slice().sort((a, b) =>
-        (a.properties.Name || '').localeCompare(b.properties.Name || '')
-      );
-      sideFeatures.forEach(f => {
-        const p = f.properties || {};
-        const cleanName = (p.Name || 'FarOut Side Route').replace(/^S\d+_/, '');
-        addFeatureRecord(f, 'FarOut Side Routes', cleanName, p.description || 'FarOut Side / Access Route', '');
-      });
+        const sideFeatures = (faroutSideData.features || []).slice().sort((a, b) =>
+          (a.properties.Name || '').localeCompare(b.properties.Name || '')
+        );
+        sideFeatures.forEach(f => {
+          const p = f.properties || {};
+          const cleanName = (p.Name || 'FarOut Side Route').replace(/^S\d+_/, '');
+          addFeatureRecord(f, 'FarOut Side Routes', cleanName, p.description || 'FarOut Side / Access Route', '');
+        });
 
-      buildCategoryToggles();
-      renderTrailList('');
-    })
-    .catch(err => {
-      const banner = document.getElementById('loading-banner');
-      banner.textContent = 'Error: ' + err.message;
-      banner.style.background = '#b91c1c';
-    });
+        buildCategoryToggles();
+        renderTrailList('');
+      })
+      .catch(err => {
+        const banner = document.getElementById('loading-banner');
+        banner.textContent = 'Error: ' + err.message;
+        banner.style.background = '#b91c1c';
+      });
 
     function buildCategoryToggles() {
       const container = document.getElementById('category-toggles');
       container.innerHTML = '';
-
       const sortedCats = Object.keys(categoryGroups)
         .filter(cat => categoryGroups[cat].tab === activeTab)
         .sort((a, b) => getCategoryStyle(a).order - getCategoryStyle(b).order);
@@ -969,7 +922,6 @@
         const cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.checked = entry.visible;
-
         cb.addEventListener('change', () => {
           entry.visible = cb.checked;
           if (cb.checked) {
@@ -1013,7 +965,6 @@
         const catEntry = categoryGroups[record.category];
         if (catEntry && !catEntry.visible) return;
         if (q && !record.name.toLowerCase().includes(q) && !record.subtitle.toLowerCase().includes(q)) return;
-
         if (!grouped[record.category]) grouped[record.category] = [];
         grouped[record.category].push(record);
       });
@@ -1033,7 +984,7 @@
           </span>
           <span class="group-heading-right">
             <span>${records.length}</span>
-            <span class="chevron">&#9660;</span>
+            <span class="chevron">▼</span>
           </span>
         `;
 
@@ -1076,7 +1027,10 @@
       if (!show) return;
 
       fetch(layerCfg.url)
-        .then(r => { if (!r.ok) throw new Error('Could not load ' + layerCfg.label); return r.json(); })
+        .then(r => {
+          if (!r.ok) throw new Error('Could not load ' + layerCfg.label);
+          return r.json();
+        })
         .then(data => {
           const geo = L.geoJSON(data, {
             style: layerCfg.isPoint ? undefined : {
@@ -1111,7 +1065,6 @@
                 const isPdgl = !!p.GL_ID;
                 const badgeBg = layerCfg.color === '#dc2626' ? '#dc2626' : '#d97706';
                 const badgeText = isPdgl ? 'PDGL Lake' : (p.Type || 'GLOF Checkpoint');
-
                 lyr.bindPopup(`
                   <div style="min-width:190px; max-width:260px;">
                     <span class="popup-badge" style="background:${badgeBg}">${badgeText}</span>
@@ -1190,18 +1143,25 @@
 
       HAZARD_CORRIDORS.forEach(corridor => {
         const card = document.createElement('div');
-        card.className = 'hazard-card';
+        card.className = 'hazard-card collapsed';
 
         const header = document.createElement('div');
         header.className = 'hazard-card-header';
+        header.title = 'Click to expand or collapse';
         header.innerHTML = `
           <div class="hazard-card-header-left">
             <span class="hazard-badge">${corridor.badge}</span>
             <span class="hazard-title">${corridor.title}</span>
             <span class="hazard-subtitle">${corridor.subtitle}</span>
           </div>
-          <button class="zoom-btn" title="Zoom to corridor">Zoom</button>
+          <div class="hazard-card-header-right">
+            <button class="zoom-btn" title="Zoom to corridor">Zoom</button>
+            <span class="hazard-chevron">▼</span>
+          </div>
         `;
+        header.addEventListener('click', () => {
+          card.classList.toggle('collapsed');
+        });
         header.querySelector('.zoom-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           if (corridor.bounds) map.fitBounds(corridor.bounds, { padding: [30, 30] });
@@ -1295,7 +1255,6 @@
 
         body.appendChild(flowView);
         body.appendChild(notesView);
-
         card.appendChild(header);
         card.appendChild(body);
         panel.appendChild(card);
@@ -1330,9 +1289,7 @@
 
       const searchInput = document.getElementById('search-input');
       searchInput.value = '';
-      searchInput.placeholder = newTab === 'ght'
-        ? 'Search GHT trail sections...'
-        : 'Search FarOut routes...';
+      searchInput.placeholder = newTab === 'ght' ? 'Search GHT trail sections...' : 'Search FarOut routes...';
 
       if (autoEnableFarOut && newTab === 'farout') {
         const faroutCats = Object.keys(categoryGroups).filter(c => categoryGroups[c].tab === 'farout');
@@ -1354,11 +1311,9 @@
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
     });
-
     document.getElementById('search-input').addEventListener('input', e => {
       renderTrailList(e.target.value);
     });
-
     document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
       document.getElementById('sidebar').classList.toggle('collapsed');
       setTimeout(() => map.invalidateSize(), 260);
@@ -1366,4 +1321,4 @@
   </script>
 </body>
 </html>
-```[cite: 7, 9]
+```[cite: 8]
