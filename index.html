@@ -515,88 +515,112 @@
 
     const HAZARD_CORRIDORS = [
       {
-        id: 'thulagi-marsyangdi',
-        badge: 'GLOF Screening',
-        title: 'Thulagi–Marsyangdi Corridor',
-        subtitle: 'Annapurna Circuit · ~41.7M m³ breach · 109 km',
+        id: 'dona-tal-marsyangdi',
+        badge: 'GLOF Screening · v3.2',
+        title: 'Dona Tal (Thulagi Tsho)–Marsyangdi Corridor',
+        subtitle: 'Annapurna Circuit · 35.10M m³ breach · 109 km',
         center: [28.35, 84.38],
-        bounds: [[28.01, 84.28], [28.54, 84.52]],
+        bounds: [[27.85, 84.25], [28.54, 84.56]],
         summaryHtml: `
-          <strong>Whole-valley flood path (109 km):</strong><br/>
-          2,924–6,038 baseline residents (WorldPop 2020)<br/>
-          <em>Peak trekking season est. (3×): 8,772–18,115</em><br/>
-          <span style="color:#64748b;">Note: Checkpoint labels show local spot-counts at key hubs only. Most residents live in settlements between these points.</span>
+          <strong>Whole-valley flood path (109 km, 52.58 km²):</strong><br/>
+          26,872 baseline residents (WorldPop 2020)<br/>
+          <em>Daily transient trekkers/staff: ~820–2,295/day (ACAP 2025–26)</em><br/>
+          <span style="color:#64748b;">122 mapped OSM exposed assets (incl. Mugling Bazar).</span>
         `,
         layers: [
           {
             key: 'high',
-            label: 'High Flood Band',
+            label: 'High Flood Band (0–15 m)',
             color: '#dc2626',
             fillOpacity: 0.45,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_HAND_High.geojson'
+            url: 'glof/dona_tal/Dona_Tal_HAND_High.geojson'
           },
           {
             key: 'medium',
-            label: 'Medium Flood Band',
+            label: 'Medium Flood Band (15–35 m)',
             color: '#f97316',
             fillOpacity: 0.40,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_HAND_Medium.geojson'
+            url: 'glof/dona_tal/Dona_Tal_HAND_Medium.geojson'
           },
           {
             key: 'low',
-            label: 'Low Flood Band',
+            label: 'Low Flood Band (35–60 m)',
             color: '#eab308',
             fillOpacity: 0.35,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_HAND_Low.geojson'
+            url: 'glof/dona_tal/Dona_Tal_HAND_Low.geojson'
+          },
+          {
+            key: 'backwater',
+            label: 'Dharapani Backwater Pool (40 m crest)',
+            color: '#0284c7',
+            fillOpacity: 0.55,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/dona_tal/Dona_Tal_Dam_Backwater.geojson'
+          },
+          {
+            key: 'secondary',
+            label: 'Secondary Breach Surge (0–45 m)',
+            color: '#7c3aed',
+            fillOpacity: 0.35,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/dona_tal/Dona_Tal_Secondary_Breach.geojson'
+          },
+          {
+            key: 'assets',
+            label: 'Exposed Assets (n=122, incl. Mugling)',
+            color: '#b91c1c',
+            isPoint: true,
+            defaultVisible: false,
+            url: 'glof/dona_tal/Dona_Tal_EXPOSED_Assets_Only.geojson'
           },
           {
             key: 'checkpoints',
-            label: '7-Point Checkpoints',
+            label: 'Key Corridor Labels',
             color: '#111827',
             isPoint: true,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'thulagi-marsyangdi/data/Thulagi_Marsyangdi_Checkpoints.geojson'
+            url: 'glof/dona_tal/Dona_Tal_Labels.geojson'
           }
         ],
         checkpoints: [
-          { name: 'Thulagi Tsho (Dona Tal)', lat: 28.487, lon: 84.486, arrival: '0 min (Source)', detail: '~41.7M m³ glacial lake; ~7,875 m³/s initial surge.' },
-          { name: 'Dona Khola Gorge', lat: 28.515, lon: 84.415, arrival: '25–35 min', detail: 'Steep canyon (debris bulking). Local people: 0–1.' },
-          { name: 'Dharapani Confluence', lat: 28.508, lon: 84.361, arrival: '50–70 min', detail: 'Landslide dam blocks Marsyangdi (45–90 m high). Local people: 90–130.' },
-          { name: 'Tal Basin', lat: 28.468, lon: 84.374, arrival: '62–88 min', detail: 'Narrow valley; water rises quickly near lodges. Local people: 39–56.' },
-          { name: 'Khudi (Main Bus Stop)', lat: 28.283, lon: 84.353, arrival: '89–125 min', detail: 'Key road transit & evacuation hub. Local people: 253–499.' },
-          { name: 'Lower Marsyangdi (Besisahar reach)', lat: 28.227, lon: 84.376, arrival: '109–153 min', detail: 'Flood wave spreads out & slows down. Local people: 255–485.' },
-          { name: 'Palungtar Airport', lat: 28.037, lon: 84.464, arrival: '136–191 min', detail: 'End of mapped zone; lowland airlift hub. Local people: 121–361.' }
+          { name: 'Dona Tal (Thulagi Tsho)', lat: 28.487, lon: 84.486, arrival: '0 min (Source)', detail: '1.013 km² lake · 35.10M m³ vol (Large Tier).' },
+          { name: 'Dona Khola Gorge', lat: 28.515, lon: 84.415, arrival: '25–35 min', detail: 'Steep slot gorge; active debris bulking.' },
+          { name: 'Dharapani Confluence', lat: 28.508, lon: 84.361, arrival: '50–70 min', detail: 'LIKELY damming (Score 9–10/10; H_dam = 40.0 m).' },
+          { name: 'Tal Basin', lat: 28.468, lon: 84.374, arrival: '62–88 min', detail: 'Narrow valley; rapid surge & lodge exposure.' },
+          { name: 'Khudi (Main Bus Stop)', lat: 28.283, lon: 84.353, arrival: '89–125 min', detail: 'Key road transit & evacuation hub.' },
+          { name: 'Besisahar Reach', lat: 28.227, lon: 84.376, arrival: '109–153 min', detail: 'Mainstem valley widens & attenuates.' },
+          { name: 'Mugling Bazar (Confluence Hub)', lat: 27.852, lon: 84.560, arrival: 'Downstream Hub', detail: 'Marsyangdi–Trisuli confluence (~2–3 km below 30 m DEM clip).' }
         ],
         notesHtml: `
           <div class="note-block">
-            <h4>The 3-Hour Cascade</h4>
-            <p>A breach of Thulagi Tsho (3,988 m) discharges ~41.7M m³ down Dona Khola, reaching Dharapani in 50–70 min where debris can form a 45–90 m landslide dam. The secondary surge reaches Palungtar Airport in 2.3–3.2 hours (136–191 min).</p>
+            <h4>The 4-Stage Cascade (v3.2)</h4>
+            <p>A breach of Dona Tal (1.013 km²; 35.10M m³) routes down the steep Dona Khola gorge to Dharapani (50–70 min), where debris can form a temporary dam (<strong>H_dam = 40.0 m</strong>; Scorecard 9–10/10, <strong>LIKELY</strong>). Secondary breach energy continues down the Marsyangdi to the Trisuli confluence at Mugling Bazar.</p>
           </div>
           <div class="note-block">
-            <h4>Pincer Isolation (Palungtar & Humde)</h4>
+            <h4>Exposure & Illustrative Planning Ranges</h4>
             <ul>
-              <li><strong>Downstream (Palungtar):</strong> Lowland airlift hub lies inside the flood path (136–191 min).</li>
-              <li><strong>Upstream (Humde):</strong> Above Dharapani, but access to the mid-valley follows the damaged flood corridor.</li>
+              <li><strong>Residents:</strong> 26,872 baseline (WorldPop 2020; pre-2020 baseline).</li>
+              <li><strong>Assets:</strong> 122 mapped OSM assets (verified minimum) + Mugling Bazar hub.</li>
+              <li><strong>Economic Framing:</strong> Illustrative Tier-1 loss range ~$100M–$350M+ (scaled from regional Himalayan precedents).</li>
             </ul>
           </div>
           <div class="note-block">
-            <h4>Comms, Power & Data Gap</h4>
-            <p>OpenCelliD (Nepal MCC 429; 2,735 records) shows <strong>0 cell centroids within 2 km</strong> of the High flood corridor. Primary vulnerability is <strong>valley-floor fiber backhaul, poles & power substations</strong> running along the river road.</p>
-          </div>
-          <div class="note-block">
-            <h4>Duty-of-Care & Tier-1 Disclaimer</h4>
-            <p>Central alerts arrive too late for 50–88 min lead times. Tour operators should pre-map uphill muster points and carry satellite comms (inReach / Iridium). These layers are <strong>Tier-1 regional screening products</strong>, not engineering designs or real-time warnings.</p>
+            <h4>Screening-Level Caveat</h4>
+            <p>HAND bands (0–60 m) and Secondary Breach (0–45 m) are elevation-based Tier-1 screening boundaries derived from a 30 m DEM, not 2D hydrodynamic flood depths. Site-specific engineering requires Stage C / Layer 2 modelling with ≤1–2 m terrain data.</p>
           </div>
         `,
         links: [
-          { label: 'Full Briefing (GitHub)', url: 'https://github.com/RobinGHT/sustaingenix-glof-public/blob/main/corridors/thulagi-marsyangdi/BRIEFING.md' },
-          { label: 'Data & CSV Repo', url: 'https://github.com/RobinGHT/sustaingenix-glof-public' }
+          { label: 'Dona Tal Report (v3.2 .docx)', url: 'docs/Dona%20Tal%20(Thulagi%20Tsho)%20%E2%80%94%20GLOF%20Hazard,%20Risk%20Exposure%20&%20Decision%20Framework%20(v3.2).docx' },
+          { label: 'Public Whitepaper (v3.2 .pdf)', url: 'docs/Public_Whitepaper_v3.2%20Integrated%20Multi-Hazard%20GLOF%20Cascade%20&%20Spatial%20Resilience%20Framework%20for%20High-Relief%20Mountain%20Corridors.pdf' },
+          { label: 'GitHub GeoJSON Folder', url: 'https://github.com/RobinGHT/ght_web_map/tree/main/glof/dona_tal' }
         ]
       },
       {
@@ -1043,8 +1067,8 @@
             pointToLayer: layerCfg.isPoint ? (feature, latlng) => {
               return L.circleMarker(latlng, {
                 radius: 6,
-                fillColor: layerCfg.color === '#dc2626' ? '#dc2626' : '#fbbf24',
-                color: layerCfg.color === '#dc2626' ? '#ffffff' : '#111827',
+                fillColor: (layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? layerCfg.color : '#fbbf24',
+                color: (layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? '#ffffff' : '#111827',
                 weight: 1.5,
                 opacity: 1,
                 fillOpacity: 0.95
@@ -1063,8 +1087,8 @@
                 const dist = p.Dist_km != null ? `${p.Dist_km} km` : '';
                 const area = p.Area ? `${Number(p.Area).toFixed(2)} km²` : '';
                 const isPdgl = !!p.GL_ID;
-                const badgeBg = layerCfg.color === '#dc2626' ? '#dc2626' : '#d97706';
-                const badgeText = isPdgl ? 'PDGL Lake' : (p.Type || 'GLOF Checkpoint');
+                const badgeBg = (layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? layerCfg.color : '#d97706';
+                const badgeText = isPdgl ? 'PDGL Lake' : (p.Type || layerCfg.label || 'GLOF Checkpoint');
                 lyr.bindPopup(`
                   <div style="min-width:190px; max-width:260px;">
                     <span class="popup-badge" style="background:${badgeBg}">${badgeText}</span>
@@ -1321,4 +1345,3 @@
   </script>
 </body>
 </html>
-```[cite: 8]
