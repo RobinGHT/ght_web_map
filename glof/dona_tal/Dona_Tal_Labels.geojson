@@ -1,0 +1,23 @@
+{
+"type": "FeatureCollection",
+"name": "Dona_Tal_Labels",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"fid":1,"name":"Dona Tal (Thulagi Tsho)","category":"Source / Hazard","note":"Source Lake (35.10M m³, 3,988 m)"},"geometry":{"type":"Point","coordinates":[84.4875,28.4867]}},
+{"type":"Feature","properties":{"fid":2,"name":"Dona Khola Gorge","category":"Source / Hazard","note":"Steep 200 m confined slot gorge"},"geometry":{"type":"Point","coordinates":[84.421856379247714,28.528427221649945]}},
+{"type":"Feature","properties":{"fid":3,"name":"Dharapani Dam Barrier","category":"Source / Hazard","note":"Scorecard 8+ / LIKELY (H_dam = 40 m)"},"geometry":{"type":"Point","coordinates":[84.358745065409067,28.516301536992]}},
+{"type":"Feature","properties":{"fid":4,"name":"Nache (Nacho) Bench","category":"Evacuation / Safe","note":"Safe ~300 m above Marsyangdi"},"geometry":{"type":"Point","coordinates":[84.362001457668981,28.512717396688394]}},
+{"type":"Feature","properties":{"fid":5,"name":"Bagarchhap","category":"Settlement","note":"Upstream backwater approach"},"geometry":{"type":"Point","coordinates":[84.351024472222534,28.529070940796885]}},
+{"type":"Feature","properties":{"fid":6,"name":"Chame","category":"Settlement","note":"District HQ / upper valley"},"geometry":{"type":"Point","coordinates":[84.2375,28.5517]}},
+{"type":"Feature","properties":{"fid":7,"name":"Humde Airport","category":"Lifeline / Airport","note":"Primary reliable upper-valley airhead"},"geometry":{"type":"Point","coordinates":[84.0886,28.6361]}},
+{"type":"Feature","properties":{"fid":8,"name":"Tal","category":"Settlement","note":"30–50 min travel time from Dharapani"},"geometry":{"type":"Point","coordinates":[84.370454231785928,28.47184941642757]}},
+{"type":"Feature","properties":{"fid":9,"name":"Chamche","category":"Settlement","note":"Middle gorge reach"},"geometry":{"type":"Point","coordinates":[84.402839570968098,28.423159098440149]}},
+{"type":"Feature","properties":{"fid":10,"name":"Jagat","category":"Settlement","note":"1–1.5 hrs from Dharapani"},"geometry":{"type":"Point","coordinates":[84.4083,28.3967]}},
+{"type":"Feature","properties":{"fid":11,"name":"Khudi","category":"Lifeline / Road","note":"Critical upstream bridge/road choke point"},"geometry":{"type":"Point","coordinates":[84.35666701218814,28.281075454124839]}},
+{"type":"Feature","properties":{"fid":12,"name":"Besisahar","category":"Settlement","note":"2.5–4 hrs from Dharapani; road terminus"},"geometry":{"type":"Point","coordinates":[84.3767,28.2344]}},
+{"type":"Feature","properties":{"fid":13,"name":"Dordi","category":"Settlement","note":"Lower Marsyangdi secondary breach reach"},"geometry":{"type":"Point","coordinates":[84.438829285451817,28.181437806084112]}},
+{"type":"Feature","properties":{"fid":14,"name":"Rainas","category":"Settlement","note":"Lower Marsyangdi terrace"},"geometry":{"type":"Point","coordinates":[84.448489616510983,28.1317878467393]}},
+{"type":"Feature","properties":{"fid":15,"name":"Palungtar Airport","category":"Lifeline / Airport","note":"Compromised lower hub (do not rely on)"},"geometry":{"type":"Point","coordinates":[84.466357479375048,28.038634427159149]}},
+{"type":"Feature","properties":{"fid":16,"name":"Mughling Bazar","category":"Settlement","note":"Lower valley secondary breach reach"},"geometry":{"type":"Point","coordinates":[84.561144249837639,27.856620621121582]}}
+]
+}
