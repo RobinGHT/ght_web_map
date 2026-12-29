@@ -18,6 +18,6 @@
 {"type":"Feature","properties":{"fid":13,"name":"Dordi","category":"Settlement","note":"Lower Marsyangdi secondary breach reach"},"geometry":{"type":"Point","coordinates":[84.438829285451817,28.181437806084112]}},
 {"type":"Feature","properties":{"fid":14,"name":"Rainas","category":"Settlement","note":"Lower Marsyangdi terrace"},"geometry":{"type":"Point","coordinates":[84.448489616510983,28.1317878467393]}},
 {"type":"Feature","properties":{"fid":15,"name":"Palungtar Airport","category":"Lifeline / Airport","note":"Compromised lower hub (do not rely on)"},"geometry":{"type":"Point","coordinates":[84.466357479375048,28.038634427159149]}},
-{"type":"Feature","properties":{"fid":16,"name":"Mughling Bazar","category":"Settlement","note":"Lower valley secondary breach reach"},"geometry":{"type":"Point","coordinates":[84.561144249837639,27.856620621121582]}}
+{"type":"Feature","properties":{"fid":16,"name":"Mugling Bazar","category":"Settlement","note":"Lower valley secondary breach reach"},"geometry":{"type":"Point","coordinates":[84.561144249837639,27.856620621121582]}}
 ]
 }

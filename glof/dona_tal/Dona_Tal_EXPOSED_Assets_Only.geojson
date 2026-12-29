@@ -125,6 +125,6 @@
 {"type":"Feature","properties":{"fid":695,"name":"Middle Marsyandgi HEP","category":"Hydropower / Grid","osm_type":"plant"},"geometry":{"type":"Point","coordinates":[84.420104,28.188636]}},
 {"type":"Feature","properties":{"fid":700,"name":"Unnamed Hydropower / Grid","category":"Hydropower / Grid","osm_type":"substation"},"geometry":{"type":"Point","coordinates":[84.4429383,28.1698375]}},
 {"type":"Feature","properties":{"fid":704,"name":"Unnamed Hydropower / Grid","category":"Hydropower / Grid","osm_type":"substation"},"geometry":{"type":"Point","coordinates":[84.5299371,27.9105199]}},
-{"type":"Feature","properties":{"fid":705,"name":"Mughling Bazar","category":"Transport / Hub","osm_type":"confluence_hub"},"geometry":{"type":"Point","coordinates":[84.561144249837639,27.856620621121582]}}
+{"type":"Feature","properties":{"fid":705,"name":"Mugling Bazar","category":"Transport / Hub","osm_type":"confluence_hub"},"geometry":{"type":"Point","coordinates":[84.561144249837639,27.856620621121582]}}
 ]
 }
