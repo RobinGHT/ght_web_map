@@ -617,10 +617,129 @@
             <p>HAND bands (0–60 m) and Secondary Breach (0–45 m) are elevation-based Tier-1 screening boundaries derived from a 30 m DEM, not 2D hydrodynamic flood depths. Site-specific engineering requires Stage C / Layer 2 modelling with ≤1–2 m terrain data.</p>
           </div>
         `,
-         links: [
+        links: [
           { label: 'Dona Tal Report (v3.2 .pdf)', url: 'docs/Dona%20Tal%20(Thulagi%20Tsho)%20%E2%80%94%20GLOF%20Hazard,%20Risk%20Exposure%20&%20Decision%20Framework%20(v3.2).pdf' },
           { label: 'Public Whitepaper (v3.2 .pdf)', url: 'docs/Public_Whitepaper_v3.2%20Integrated%20Multi-Hazard%20GLOF%20Cascade%20&%20Spatial%20Resilience%20Framework%20for%20High-Relief%20Mountain%20Corridors.pdf' },
           { label: 'GitHub GeoJSON Folder', url: 'https://github.com/RobinGHT/ght_web_map/tree/main/glof/dona_tal' }
+        ]
+      },
+      {
+        id: 'imja-tsho-dudh-koshi',
+        badge: 'GLOF Screening · v3.2',
+        title: 'Imja Tsho–Dudh Koshi Corridor',
+        subtitle: 'Everest / Khumbu · 52.86M m³ breach · Sunkoshi reach',
+        center: [27.58, 86.68],
+        bounds: [[27.14, 86.42], [27.91, 86.91]],
+        summaryHtml: `
+          <strong>Primary corridor (37.91 km²):</strong> 3,877 residents (WorldPop 2020)<br/>
+          <strong>Secondary breach (37.64 km²):</strong> 3,745 residents (0–60 m HAND)<br/>
+          <em>Daily transient trekkers/staff: ~705–2,810/day (SNP 2025: 47,524/yr)</em><br/>
+          <span style="color:#64748b;">156 mapped OSM exposed assets (138 lodges; Pangboche Helipad in Medium band).</span>
+        `,
+        layers: [
+          {
+            key: 'high',
+            label: 'High Flood Band (0–15 m)',
+            color: '#dc2626',
+            fillOpacity: 0.45,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_HAND_High.geojson'
+          },
+          {
+            key: 'medium',
+            label: 'Medium Flood Band (15–35 m)',
+            color: '#f97316',
+            fillOpacity: 0.40,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_HAND_Medium.geojson'
+          },
+          {
+            key: 'low',
+            label: 'Low Flood Band (35–60 m)',
+            color: '#eab308',
+            fillOpacity: 0.35,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_HAND_Low.geojson'
+          },
+          {
+            key: 'backwater',
+            label: 'Confluence Backwater Pool (40 m crest)',
+            color: '#0284c7',
+            fillOpacity: 0.55,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_Dam_Backwater.geojson'
+          },
+          {
+            key: 'dam_crest',
+            label: 'Imja–Dudh Koshi Dam Barrier',
+            color: '#f59e0b',
+            fillOpacity: 0,
+            weight: 4,
+            dashArray: '6, 4',
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_Dam_Barrier.geojson'
+          },
+          {
+            key: 'secondary',
+            label: 'Secondary Breach Surge (0–60 m)',
+            color: '#7c3aed',
+            fillOpacity: 0.35,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_Secondary_Breach.geojson'
+          },
+          {
+            key: 'assets',
+            label: 'Exposed Assets (n=156, 138 lodges)',
+            color: '#b91c1c',
+            isPoint: true,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_EXPOSED_Assets_Only.geojson'
+          },
+          {
+            key: 'checkpoints',
+            label: 'Key Corridor Labels',
+            color: '#111827',
+            isPoint: true,
+            defaultVisible: false,
+            url: 'glof/imja_tsho/Imja_Tsho_Key_Labels.geojson'
+          }
+        ],
+        checkpoints: [
+          { name: 'Imja Tsho (Source Lake)', lat: 27.901, lon: 86.925, arrival: '0 min (Source)', detail: '1.352 km² lake · 52.86M m³ vol (Large Tier; lowered 3.4 m in 2016).' },
+          { name: 'Chhukung / Dingboche', lat: 27.893, lon: 86.832, arrival: '~15–30 min', detail: 'Upper Imja Khola valley lodges, yak kharkas & Island Peak trailheads.' },
+          { name: 'Imja–Dudh Koshi Confluence', lat: 27.878, lon: 86.814, arrival: '~25–45 min', detail: 'LIKELY damming (Score 8–10/10; Z_bed 4,134.5 m; H_dam = 40.0 m).' },
+          { name: 'Pangboche Helipad', lat: 27.85614, lon: 86.79400, arrival: 'Compromised Node', detail: 'Inside Medium (15–35 m) HAND band — do NOT rely on as evacuation hub.' },
+          { name: 'Phakding / Monjo Reach', lat: 27.740, lon: 86.712, arrival: '~1.5–2.5 hrs', detail: 'High lodge & suspension bridge density; Lukla/Syangboche airheads remain safe above.' },
+          { name: 'Dudh Koshi–Sun Koshi Confluence', lat: 27.152, lon: 86.445, arrival: 'Downstream Reach', detail: 'Southern boundary of 30 m DEM screening corridor.' }
+        ],
+        notesHtml: `
+          <div class="note-block">
+            <h4>The 4-Stage Cascade (v3.2)</h4>
+            <p>Even after the 2016 lowering (−3.4 m), Imja Tsho remains a <strong>Large Tier</strong> lake (1.352 km²; 52.86M m³). A breach routes down the Imja Khola to the Dudh Koshi confluence, where debris can form a temporary dam (<strong>Z_bed = 4,134.5 m</strong>, <strong>H_dam = 40.0 m</strong>, <strong>Z_crest = 4,174.5 m</strong>; Scorecard 8–10/10, <strong>LIKELY</strong>). Secondary breach energy (37.64 km²) continues down the Dudh Koshi toward the Sun Koshi confluence.</p>
+          </div>
+          <div class="note-block">
+            <h4>Aviation & Asset Exposure (OSM Baseline)</h4>
+            <ul>
+              <li><strong>Exposed Assets:</strong> 156 unique mapped assets (138 lodges/guest houses, 9 cultural, 3 schools, 3 health/emergency, 2 hydro/grid, 1 helipad).</li>
+              <li><strong>Pangboche Helipad:</strong> Inside Medium (15–35 m) band (<code>27.85614°N, 86.79400°E</code>). Do not use as staging hub.</li>
+              <li><strong>Reliable Airheads:</strong> Tenzing-Hillary (Lukla) and Syangboche STOL sit well outside & above the 60 m flood envelope.</li>
+            </ul>
+          </div>
+          <div class="note-block">
+            <h4>Screening-Level Caveat</h4>
+            <p>HAND bands (0–60 m) and Secondary Breach (0–60 m) are elevation-based Tier-1 screening boundaries derived from a 30 m DEM, not 2D hydrodynamic flood depths. Site-specific engineering requires Stage C / Layer 2 modelling with ≤1–2 m terrain data.</p>
+          </div>
+        `,
+        links: [
+          { label: 'Imja Tsho Report (v3.2 .pdf)', url: 'docs/Imja%20Tsho%20(Dudh%20Koshi)%20%E2%80%94%20GLOF%20Hazard,%20Risk%20Exposure%20&%20Decision%20Framework%20(v3.2).pdf' },
+          { label: 'Public Whitepaper (v3.2 .pdf)', url: 'docs/Public_Whitepaper_v3.2%20Integrated%20Multi-Hazard%20GLOF%20Cascade%20&%20Spatial%20Resilience%20Framework%20for%20High-Relief%20Mountain%20Corridors.pdf' },
+          { label: 'GitHub GeoJSON Folder', url: 'https://github.com/RobinGHT/ght_web_map/tree/main/glof/imja_tsho' },
+          { label: 'Public Data Repo', url: 'https://github.com/RobinGHT/sustaingenix-glof-public/tree/main/corridors/imja-tsho-dudh-koshi' }
         ]
       },
       {
@@ -1088,7 +1207,7 @@
                 const area = p.Area ? `${Number(p.Area).toFixed(2)} km²` : '';
                 const isPdgl = !!p.GL_ID;
                 const badgeBg = (layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? layerCfg.color : '#d97706';
-                const badgeText = isPdgl ? 'PDGL Lake' : (p.Type || layerCfg.label || 'GLOF Checkpoint');
+                const badgeText = isPdgl ? 'PDGL Lake' : (p.Type || p.category || layerCfg.label || 'GLOF Checkpoint');
                 lyr.bindPopup(`
                   <div style="min-width:190px; max-width:260px;">
                     <span class="popup-badge" style="background:${badgeBg}">${badgeText}</span>
