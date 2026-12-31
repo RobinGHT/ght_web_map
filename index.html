@@ -414,6 +414,10 @@
       background: #f8fafc;
       text-align: center;
     }
+    .major-impact-star {
+      background: transparent;
+      border: none;
+    }
 
     #map-wrap { flex: 1; position: relative; height: 100%; }
     #map { width: 100%; height: 100%; background: #e5e7eb; }
@@ -744,16 +748,16 @@
       },
       {
         id: 'tsho-rolpa-tama-koshi',
-        badge: 'GLOF Screening',
+        badge: 'GLOF Screening · v3.2',
         title: 'Tsho Rolpa–Tama Koshi Corridor',
         subtitle: 'Rolwaling & Tama Koshi · ~69.5M m³ breach · 108 km',
         center: [27.64, 86.20],
         bounds: [[27.35, 85.90], [27.93, 86.52]],
         summaryHtml: `
-          <strong>Whole-valley flood path (108.06 km):</strong><br/>
-          Rolwaling Khola (27.59 km) + Tama Koshi (80.47 km)<br/>
-          <strong>Source:</strong> 1.640 km² lake · ~69.5M m³ vol · ~51,024 m³/s Qp<br/>
-          <span style="color:#64748b;">HAND flood envelope: 19.14 km² High · 6.11 km² Med · 5.55 km² Low</span>
+          <strong>Whole-valley flood path (108.09 km):</strong><br/>
+          Primary corridor (30.97 km²): <strong>10,783</strong> residents (WorldPop 2020)<br/>
+          Secondary breach (31.52 km²): <strong>10,757</strong> residents (0–60 m, 750 m buf)<br/>
+          <span style="color:#64748b;">41 mapped OSM exposed assets (13 schools, 13 lodges, 5 aviation, 3 hydro/grid).</span>
         `,
         layers: [
           {
@@ -763,7 +767,7 @@
             fillOpacity: 0.45,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'tsho-rolpa-tama-koshi/data/Tsho_Rolpa_HAND_High.geojson'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_High.geojson'
           },
           {
             key: 'medium',
@@ -772,7 +776,7 @@
             fillOpacity: 0.40,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'tsho-rolpa-tama-koshi/data/Tsho_Rolpa_HAND_Medium.geojson'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_Medium.geojson'
           },
           {
             key: 'low',
@@ -781,7 +785,7 @@
             fillOpacity: 0.35,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'tsho-rolpa-tama-koshi/data/Tsho_Rolpa_HAND_Low.geojson'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_Low.geojson'
           },
           {
             key: 'backwater',
@@ -790,7 +794,7 @@
             fillOpacity: 0.60,
             weight: 1.5,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'tsho-rolpa-tama-koshi/data/Tsho_Rolpa_Dam_Backwater.geojson'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Dam_Backwater.geojson'
           },
           {
             key: 'dam_crest',
@@ -800,46 +804,67 @@
             weight: 4,
             dashArray: '6, 4',
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'tsho-rolpa-tama-koshi/data/Tsho_Rolpa_Dam_Barrier.geojson'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Dam_Barrier.geojson'
+          },
+          {
+            key: 'secondary',
+            label: 'Secondary Breach Surge (0–60 m)',
+            color: '#7c3aed',
+            fillOpacity: 0.35,
+            weight: 1.5,
+            defaultVisible: false,
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Secondary_Breach.geojson'
+          },
+          {
+            key: 'assets',
+            label: 'Exposed Assets (n=41, schools/grid/air)',
+            color: '#b91c1c',
+            isPoint: true,
+            defaultVisible: false,
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_EXPOSED_Assets_Only.geojson'
           },
           {
             key: 'checkpoints',
-            label: 'Key Landmarks & Akase Airstrip',
+            label: 'Key Labels & Major Impacts (★)',
             color: '#111827',
             isPoint: true,
             defaultVisible: false,
-            url: HAZARD_BASE_URL + 'tsho-rolpa-tama-koshi/data/Tsho_Rolpa_Key_Labels.geojson'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Key_Labels.geojson'
           }
         ],
         checkpoints: [
-          { name: 'Tsho Rolpa (Source Lake)', lat: 27.861, lon: 86.473, arrival: '0 min (Source)', detail: '1.640 km² glacial lake; ~69.5M m³ vol; ~51,024 m³/s peak discharge.' },
-          { name: 'Chetchet Dam / Confluence', lat: 27.848, lon: 86.224, arrival: '55–90 min', detail: '1,431.4 m bed; debris-dam surge amplifier opposite denuded impact wall.' },
+          { name: 'Tsho Rolpa (Source Lake)', lat: 27.861, lon: 86.473, arrival: '0 min (Source)', detail: '1.641 km² glacial lake (median 4,550.8 m); ~69.5M m³ vol.' },
+          { name: 'Chetchet Dam / Confluence', lat: 27.848, lon: 86.224, arrival: '55–90 min', detail: 'Z_bed 1,444.5 m; crest 1,485.2 m (H_dam ≈ 40.7 m; +45 m visual pool).' },
           { name: 'Singati', lat: 27.674, lon: 86.166, arrival: 'Valley Hub', detail: 'Major valley bridge & market hub along Tama Koshi.' },
-          { name: 'Dolakha / Charikot reach', lat: 27.669, lon: 86.062, arrival: 'Highway Reach', detail: 'National Highway crossing below Dolakha/Charikot.' },
-          { name: 'Akase Airstrip (Manthali)', lat: 27.394, lon: 86.061, arrival: 'High Exposure', detail: 'Full runway lies inside the High flood band (0–15 m).' },
-          { name: 'Sunkoshi Nadi Confluence', lat: 27.392, lon: 85.948, arrival: 'End of Corridor', detail: '108.06 km downstream terminus.' }
+          { name: 'New Khimti Substation', lat: 27.49547, lon: 86.09715, arrival: 'Medium (15–35 m)', detail: 'Major national grid substation inside Medium flood band.' },
+          { name: 'Khimti Substation & Helipads', lat: 27.48747, lon: 86.10878, arrival: 'High (0–15 m)', detail: 'Khimti Substation + 2 adjacent helipads inside High flood band.' },
+          { name: 'Ramechhap / Manthali Airport (Akase)', lat: 27.39290, lon: 86.05978, arrival: 'High (0–15 m)', detail: 'Aerodrome & full runway lie inside High flood band (0–15 m).' },
+          { name: 'Sunkoshi Nadi Confluence', lat: 27.392, lon: 85.948, arrival: 'End of Corridor', detail: '108.09 km downstream terminus.' }
         ],
         notesHtml: `
           <div class="note-block">
-            <h4>Chetchet Confluence Dam Sensitivity (1,431.4 m bed)</h4>
-            <p>Dynamic block-and-burst surge amplifier rather than a permanent lake. Mapped visual polygon is <strong>+45 m</strong> (0.060 km², ~1.49M m³):</p>
+            <h4>Exposure Profile (v3.2 Standardized)</h4>
             <ul>
-              <li><strong>+20 m:</strong> 0.030 km² · 0.35M m³ (0.5%) · Fill: 2.40h pre-mon / 0.24h monsoon</li>
-              <li><strong>+45 m:</strong> 0.060 km² · 1.49M m³ (2.1%) · Fill: 10.31h pre-mon / 1.03h monsoon</li>
-              <li><strong>+65 m:</strong> 0.085 km² · 2.93M m³ (4.2%) · Fill: 20.32h pre-mon / 2.03h monsoon</li>
+              <li><strong>Residents (WorldPop 2020):</strong> 10,783 primary (7,574 High · 2,357 Medium · 852 Low); 10,757 secondary breach.</li>
+              <li><strong>Exposed OSM Assets (n=41):</strong> 13 schools, 13 lodges/tourism, 5 cultural/religious, 3 hydro/grid substations, 2 health/emergency, 5 aviation (2 runways, 2 helipads, 1 aerodrome).</li>
             </ul>
           </div>
           <div class="note-block">
-            <h4>Critical Infrastructure: Akase Airstrip (Manthali)</h4>
-            <p>The entire Manthali / Akase runway sits within the <strong>High (0–15 m) HAND flood band</strong>, representing a major regional aviation & airlift exposure point.</p>
+            <h4>Major Critical Infrastructure (★)</h4>
+            <p><strong>Ramechhap / Manthali Airport (Akase Airstrip)</strong>, <strong>Khimti Substation</strong>, and two Khimti-area helipads all lie inside the <strong>High (0–15 m)</strong> band; <strong>New Khimti Substation</strong> sits inside the <strong>Medium (15–35 m)</strong> band.</p>
           </div>
           <div class="note-block">
-            <h4>Tier-1 Disclaimer</h4>
-            <p>These layers are <strong>Tier-1 regional screening products</strong> derived from HAND flood-envelope modeling, not 2D hydrodynamic designs or real-time warnings.</p>
+            <h4>Chetchet Confluence Dam (1,444.5 m bed)</h4>
+            <p>Crest sampled at <strong>1,485.2 m</strong> (H_dam ≈ 40.7 m). Dynamic block-and-burst surge amplifier; mapped visual pool is <strong>+45 m</strong> (0.060 km²).</p>
+          </div>
+          <div class="note-block">
+            <h4>Screening-Level Caveat</h4>
+            <p>HAND bands (0–60 m) and Secondary Breach (0–60 m, 750 m buf) are elevation-based Tier-1 screening boundaries derived from a 30 m DEM, not 2D hydrodynamic flood depths.</p>
           </div>
         `,
         links: [
-          { label: 'Data Repo (GitHub)', url: 'https://github.com/RobinGHT/sustaingenix-glof-public/tree/main/corridors/tsho-rolpa-tama-koshi/data' }
+          { label: 'GitHub GeoJSON Folder', url: 'https://github.com/RobinGHT/ght_web_map/tree/main/glof/tsho_rolpa' },
+          { label: 'Public Data Repo', url: 'https://github.com/RobinGHT/sustaingenix-glof-public/tree/main/corridors/tsho-rolpa-tama-koshi' }
         ]
       }
     ];
@@ -1184,6 +1209,17 @@
               fillOpacity: layerCfg.fillOpacity !== undefined ? layerCfg.fillOpacity : 0.4
             },
             pointToLayer: layerCfg.isPoint ? (feature, latlng) => {
+              const p = feature.properties || {};
+              if (p.Type === 'Major Impact') {
+                return L.marker(latlng, {
+                  icon: L.divIcon({
+                    className: 'major-impact-star',
+                    html: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"><polygon points="12,1.5 14.9,8.3 22.2,8.9 16.6,13.7 18.3,20.9 12,17 5.7,20.9 7.4,13.7 1.8,8.9 9.1,8.3"/></svg>',
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
+                  })
+                });
+              }
               return L.circleMarker(latlng, {
                 radius: 6,
                 fillColor: (layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? layerCfg.color : '#fbbf24',
@@ -1206,7 +1242,7 @@
                 const dist = p.Dist_km != null ? `${p.Dist_km} km` : '';
                 const area = p.Area ? `${Number(p.Area).toFixed(2)} km²` : '';
                 const isPdgl = !!p.GL_ID;
-                const badgeBg = (layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? layerCfg.color : '#d97706';
+                const badgeBg = (p.Type === 'Major Impact' || layerCfg.color === '#dc2626' || layerCfg.color === '#b91c1c') ? '#dc2626' : '#d97706';
                 const badgeText = isPdgl ? 'PDGL Lake' : (p.Type || p.category || layerCfg.label || 'GLOF Checkpoint');
                 lyr.bindPopup(`
                   <div style="min-width:190px; max-width:260px;">
