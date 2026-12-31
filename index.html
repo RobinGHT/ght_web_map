@@ -755,46 +755,47 @@
         bounds: [[27.35, 85.90], [27.93, 86.52]],
         summaryHtml: `
           <strong>Whole-valley flood path (108.09 km):</strong><br/>
-          Primary corridor (30.97 km²): <strong>10,783</strong> residents (WorldPop 2020)<br/>
-          Secondary breach (31.52 km²): <strong>10,757</strong> residents (0–60 m, 750 m buf)<br/>
-          <span style="color:#64748b;">41 mapped OSM exposed assets (13 schools, 13 lodges, 5 aviation, 3 hydro/grid).</span>
+          Primary corridor (30.95 km²): <strong>10,783</strong> residents (WorldPop 2020)<br/>
+          Secondary breach (21.07 km², downstream of Chetchet): <strong>26</strong> exposed OSM assets<br/>
+          <em>Daily transient trekkers/staff: ~55–195/day (GCAP 2024: 3,749/yr) + Manthali STOL</em><br/>
+          <span style="color:#64748b;">41 total OSM assets in primary corridor (13 schools, 13 lodges, 5 aviation, 3 hydro/grid).</span>
         `,
         layers: [
           {
             key: 'high',
-            label: 'High Flood Band (0–15 m)',
+            label: 'High Flood Band (0–15 m, 18.94 km²)',
             color: '#dc2626',
             fillOpacity: 0.45,
             weight: 1.5,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_High.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_High.geojson?v=3'
           },
           {
             key: 'medium',
-            label: 'Medium Flood Band (15–35 m)',
+            label: 'Medium Flood Band (15–35 m, 6.41 km²)',
             color: '#f97316',
             fillOpacity: 0.40,
             weight: 1.5,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_Medium.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_Medium.geojson?v=3'
           },
           {
             key: 'low',
-            label: 'Low Flood Band (35–60 m)',
+            label: 'Low Flood Band (35–60 m, 5.59 km²)',
             color: '#eab308',
             fillOpacity: 0.35,
             weight: 1.5,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_Low.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_HAND_Low.geojson?v=3'
           },
           {
             key: 'backwater',
-            label: 'Chetchet Backwater Pool (+45 m)',
+            label: 'Chetchet Backwater Pool (+45 m, 0.06 km²)',
             color: '#0284c7',
             fillOpacity: 0.60,
             weight: 1.5,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_Dam_Backwater.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Dam_Backwater.geojson?v=3'
           },
           {
             key: 'dam_crest',
@@ -804,24 +805,24 @@
             weight: 4,
             dashArray: '6, 4',
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_Dam_Barrier.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Dam_Barrier.geojson?v=3'
           },
           {
             key: 'secondary',
-            label: 'Secondary Breach Surge (0–60 m)',
+            label: 'Secondary Breach Surge (0–60 m, 21.07 km², Tama Koshi)',
             color: '#7c3aed',
             fillOpacity: 0.35,
             weight: 1.5,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_Secondary_Breach.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Secondary_Breach.geojson?v=3'
           },
           {
             key: 'assets',
-            label: 'Exposed Assets (n=41, schools/grid/air)',
+            label: 'Exposed Assets (n=41 primary · n=26 secondary)',
             color: '#b91c1c',
             isPoint: true,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_EXPOSED_Assets_Only.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_EXPOSED_Assets_Only.geojson?v=3'
           },
           {
             key: 'checkpoints',
@@ -829,24 +830,25 @@
             color: '#111827',
             isPoint: true,
             defaultVisible: false,
-            url: 'glof/tsho_rolpa/Tsho_Rolpa_Key_Labels.geojson?v=2'
+            url: 'glof/tsho_rolpa/Tsho_Rolpa_Key_Labels.geojson?v=3'
           }
         ],
         checkpoints: [
-          { name: 'Tsho Rolpa (Source Lake)', lat: 27.861, lon: 86.473, arrival: '0 min (Source)', detail: '1.641 km² glacial lake (median 4,550.8 m); ~69.5M m³ vol.' },
-          { name: 'Chetchet Dam / Confluence', lat: 27.848, lon: 86.224, arrival: '55–90 min', detail: 'LIKELY damming (Score 9–10/10; Z_bed 1,444.5 m; crest 1,485.2 m; H_dam ≈ 40.7 m; +45 m visual pool).' },
+          { name: 'Tsho Rolpa (Source Lake)', lat: 27.861, lon: 86.473, arrival: '0 min (Source)', detail: '1.640 km² glacial lake (median 4,550.8 m); ~69.5M m³ vol (Stage 1 primary only).' },
+          { name: 'Chetchet Dam / Confluence', lat: 27.848, lon: 86.224, arrival: '55–90 min', detail: 'LIKELY damming (Score 9–10/10; Z_bed 1,444.5 m; crest 1,485.2 m; H_dam ≈ 40.7 m; +45 m visual pool). Secondary breach begins downstream here.' },
           { name: 'Singati', lat: 27.674, lon: 86.166, arrival: 'Valley Hub', detail: 'Major valley bridge & market hub along Tama Koshi.' },
           { name: 'New Khimti Substation', lat: 27.49547, lon: 86.09715, arrival: 'Medium (15–35 m)', detail: 'Major national grid substation inside Medium flood band.' },
           { name: 'Khimti Substation & Helipads', lat: 27.48747, lon: 86.10878, arrival: 'High (0–15 m)', detail: 'Khimti Substation + 2 adjacent helipads inside High flood band.' },
-          { name: 'Ramechhap / Manthali Airport (Akase)', lat: 27.39290, lon: 86.05978, arrival: 'High (0–15 m)', detail: 'Aerodrome & full runway lie inside High flood band (0–15 m).' },
+          { name: 'Ramechhap / Manthali Airport (Akase)', lat: 27.39290, lon: 86.05978, arrival: 'High (0–15 m)', detail: 'Aerodrome & full runway lie inside High flood band (0–15 m); seasonal Everest STOL gateway.' },
           { name: 'Sunkoshi Nadi Confluence', lat: 27.392, lon: 85.948, arrival: 'End of Corridor', detail: '108.09 km downstream terminus.' }
         ],
         notesHtml: `
           <div class="note-block">
             <h4>Exposure Profile (v3.2 Standardized)</h4>
             <ul>
-              <li><strong>Residents (WorldPop 2020):</strong> 10,783 primary (7,574 High · 2,357 Medium · 852 Low); 10,757 secondary breach.</li>
-              <li><strong>Exposed OSM Assets (n=41):</strong> 13 schools, 13 lodges/tourism, 5 cultural/religious, 3 hydro/grid substations, 2 health/emergency, 5 aviation (2 runways, 2 helipads, 1 aerodrome).</li>
+              <li><strong>Residents (WorldPop 2020):</strong> 10,783 primary corridor (7,574 High · 2,357 Medium · 852 Low); secondary-breach resident sum pending re-run on clipped 21.071 km² footprint.</li>
+              <li><strong>Transient Exposure:</strong> ~55–195 people/day in Rolwaling–Tsho Rolpa (GCAP 2024: 3,749/yr; avg ~118/day) plus seasonal Everest-flight passengers/crew at Manthali/Akase.</li>
+              <li><strong>Exposed OSM Assets:</strong> 41 in primary corridor (13 schools, 13 lodges/tourism, 5 cultural/religious, 3 hydro/grid substations, 2 health/emergency, 5 aviation); <strong>26</strong> inside clipped Secondary Breach (10 schools, 4 lodges, 3 substations, 2 health, 2 cultural, 5 aviation).</li>
             </ul>
           </div>
           <div class="note-block">
@@ -859,7 +861,7 @@
           </div>
           <div class="note-block">
             <h4>Screening-Level Caveat</h4>
-            <p>HAND bands (0–60 m) and Secondary Breach (0–60 m, 750 m buf) are elevation-based Tier-1 screening boundaries derived from a 30 m DEM, not 2D hydrodynamic flood depths.</p>
+            <p>HAND bands (0–60 m; 30.948 km² total) and Secondary Breach (0–60 m; <strong>21.071 km²</strong> clipped strictly downstream of Chetchet along Tama Koshi) are elevation-based Tier-1 screening boundaries derived from a 30 m DEM, not 2D hydrodynamic flood depths.</p>
           </div>
         `,
         links: [
